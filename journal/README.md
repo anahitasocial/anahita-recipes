@@ -19,9 +19,12 @@ its own, Let's Encrypt's certificates, mail, and `make web`. If you run it
 on a server of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
+Each profile's posts, its articles among them, are an RSS feed at its
+handle and `.rss`, `/@ana.rss`, which readers find from its page.
+
 **Still to come,** each a piece of work of its own: a home page of
 article cards with their covers, where it is now the chronological feed
-(anahita-services' roadmap row 139); RSS feeds of a profile's articles;
+(anahita-services' roadmap row 139); a feed of a profile's articles alone;
 and newsletters by email.
 
 ## Contents
