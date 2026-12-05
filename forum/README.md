@@ -45,7 +45,7 @@ place.
 | --- | --- | --- |
 | `instance.json` | People and groups; topics, and replies | What a forum is for: boards, and the topics in them. Notes, articles, photo posts, events and channels are in no menu, composer or tab, and the services refuse them |
 | `GROUPS_FROM` | `registered` | Anybody signed in starts the boards they need. `administrators` keeps boards to the server's administrators, so that it keeps its own shape |
-| `REGISTRATION_MODE` | `approval` | Anybody may ask to join, and an administrator says yes, so that a new server is not filled by strangers before its rules are written |
+| `REGISTRATION_MODE` | `invite` | Only those an administrator invites, so that a new server is not filled by strangers, or by scripts, before its rules are written; `approval` when you are ready for anybody to ask |
 | `SITE_READ_ACCESS` | `public` | What is public may be read by anybody, signed in or not |
 | `FEDERATION_PROTOCOLS` | `activitypub,atproto` | Both networks. Each profile still chooses whether it federates |
 | `VIDEO_UPLOADS`, `AUDIO_UPLOADS` | `off` | No videos, GIFs or sound, said here as well as in `instance.json` |
@@ -104,8 +104,10 @@ setting on.
 
 Before the first person joins:
 
-- **Who may join.** `approval`, as chosen; `invite`, only those an
-  administrator invites; `open`, anybody; `closed`, nobody.
+- **Who may join.** `invite`, as chosen, only those an administrator
+  invites; `approval`, anybody may ask and an administrator says yes;
+  `open`, anybody; `closed`, nobody. Before `open`, read Anahita Services'
+  [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
 - **Who may read.** `public`, as chosen; `registered` for a server for its
   members only, as a school or a company may need.
 - **Your terms.** The web app comes with a Terms of Service and a Privacy
@@ -155,8 +157,8 @@ committed.
 8. **Sign in.** The first super administrator, your email, is sent a link
    to set a password. If the mail has not arrived, the link is in
    auth-service's log: `make logs SERVICE=auth-service`.
-9. **Try it:** make a group, start a topic in it, and ask somebody to
-   join. As an administrator, you approve them.
+9. **Try it:** make a group, start a topic in it, and invite somebody:
+   Invites, in the menu, sends them a link to join.
 
 ## Running it
 
