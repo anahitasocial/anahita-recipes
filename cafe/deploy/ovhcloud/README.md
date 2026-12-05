@@ -1,4 +1,4 @@
-# The server at OVHcloud
+# The machine at OVHcloud
 
 A VPS in Beauharnois, Quebec, ordered in OVHcloud's control panel. **Not
 tried yet with Anahita:** tell us how it went, in an
@@ -18,6 +18,6 @@ tried yet with Anahita:** tell us how it went, in an
 5. Then, from the recipe's folder: `make init`, giving `ubuntu` as the
    user, and `make server`.
 
-For daily copies of the whole server, OVHcloud sells **Automated Backup**
-for a VPS. The database is copied every night into the site's files
+For daily copies of the whole machine, OVHcloud sells **Automated Backup**
+for a VPS. The database is copied every night into the server's files
 whatever you choose (`make backup` does it at once).

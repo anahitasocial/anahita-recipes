@@ -35,7 +35,7 @@ SHARED = [
     ("file-grpc-service", "files"),
     ("mail-grpc-service", "email"),
 ]
-# Run only where a site offers what they bring: what, and the services.
+# Run only where a server offers what they bring: what, and the services.
 OPTIONAL = {
     "photos": ("Photo posts", "photo-service"),
     "video": ("Videos, GIFs and sound", "video-service, video-worker"),
@@ -69,14 +69,14 @@ COLOURS = {
     "posts": "#2563EB",    # profiles and posts
     "people": "#7C3AED",   # between people
     "finding": "#0D9488",  # finding things
-    "safety": "#EA580C",   # signing in, and keeping the site safe
+    "safety": "#EA580C",   # signing in, and keeping the server safe
     "shared": "#CA8A04",   # shared by the others, over gRPC
-    "offered": "#C026D3",  # only if the site offers it
+    "offered": "#C026D3",  # only if the server offers it
 }
 LEGEND = [
     (COLOURS["posts"], "profiles and posts"), (COLOURS["people"], "between people"),
     (COLOURS["finding"], "finding things"), (COLOURS["safety"], "signing in, and safety"),
-    (COLOURS["shared"], "shared, over gRPC"), ("dashed", "only if the site offers it"),
+    (COLOURS["shared"], "shared, over gRPC"), ("dashed", "only if the server offers it"),
 ]
 # Each always-run service's kind, which is its row in the diagram.
 KIND = {
@@ -96,7 +96,7 @@ JOBS = ["migration-job: at each version", "account-sweeper: every 10 min",
 
 # Each recipe's own words for what the services that make profiles and
 # posts give, from its k8s/instance.json: no file is everything, as on a
-# site (anahita-services' docs/instance-features.md).
+# server (anahita-services' docs/instance-features.md).
 PROFILES = [("person", "people"), ("group", "groups"), ("event", "events"), ("channel", "channels")]
 POSTS = {"text-service": [("note", "notes"), ("article", "articles"), ("topic", "topics")]}
 # What each service's posts are called, for a sentence.
@@ -308,7 +308,7 @@ def draw(recipe, offered):
 
     # The server.
     out.append(f'<rect x="20" y="{frame}" width="920" height="{frame_bottom - frame}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>')
-    out.append(label(36, frame + 22, "One server, running k3s"))
+    out.append(label(36, frame + 22, "One machine, running k3s"))
     for d in [curve(280, clients + 80, 392, door - 4), curve(680, clients + 80, 448, door - 4),
               f"M320 {door + 24} L268 {door + 24}", f"M520 {door + 24} L572 {door + 24}",
               curve(640, door + 48, 320, panel - 4), curve(720, door + 48, 780, panel - 4)]:
@@ -328,9 +328,9 @@ def draw(recipe, offered):
     for i, (name, line) in enumerate(SHARED):
         out.append(service(52 + i * 189, shared, 181, name, line, COLOURS["shared"]))
 
-    # Only if the site offers it; and what it does not run.
+    # Only if the server offers it; and what it does not run.
     out.append(f'<rect x="644" y="{panel}" width="280" height="{right_h}" rx="10" fill="{CARD}" stroke="{BORDER}"/>')
-    out.append(label(660, panel + 24, "Only if the site offers it"))
+    out.append(label(660, panel + 24, "Only if the server offers it"))
     for i, (what, names) in enumerate(picks):
         out.append(card(660, grid + i * 50, 248, 42, what, names, dashed=True, dot=COLOURS["offered"]))
     if left_out:
@@ -348,12 +348,12 @@ def draw(recipe, offered):
         out.append(f'<rect x="{x}" y="{clock}" width="212" height="36" rx="6" fill="{CARD}" stroke="{FAINT}" stroke-dasharray="4 3"/>')
         out.append(text(x + 106, clock + 22, words, 11.5, INK))
 
-    # Outside the server.
+    # Outside the machine.
     for x in (160, 480, 800):
         out.append(arrow(f"M{x} {frame_bottom} L{x} {outside - 4}", outside=True))
     out.append(card(60, outside, 200, 52, "Mail provider", "SMTP: sign-in codes, notices"))
     out.append(card(380, outside, 200, 52, "Object store", "S3: files, if not Garage", dashed=True))
-    out.append(card(700, outside, 200, 52, "DNS", "the site's names"))
+    out.append(card(700, outside, 200, 52, "DNS", "the server's names"))
 
     # In a sentence: lower case but for names (Bluesky, GIFs), the last two
     # joined by "and" and the rest by commas, the list's own "and" kept.
@@ -364,13 +364,13 @@ def draw(recipe, offered):
         return names[0] if len(names) == 1 else "; ".join(names[:-1]) + "; and " + names[-1]
     brings = listed([what for what, _ in picks])
     gone = (" Not run: " + listed([what for what, _ in left_out]) + ".") if left_out else ""
-    desc = (f"One server running k3s. Traefik, with certificates from cert-manager, takes every request, from "
+    desc = (f"One machine running k3s. Traefik, with certificates from cert-manager, takes every request, from "
             f"client-side apps and from other servers, and hands it to the gateway, or to web-shell for the web app. "
             f"The gateway routes the API to {len(ALWAYS)} services that always run, each with what it gives: "
             + "; ".join(f"{n}, {g}" for n, g in always)
             + f". Three are shared over gRPC: the graph, files and email. {len(picks)} others, drawn dashed, run "
             f"because {article(recipe)} offers what they bring: {brings}.{gone} MySQL, Valkey, RabbitMQ and Garage keep the "
-            f"data; four jobs run by the clock or once. Outside the server: a mail provider, an object store if not "
+            f"data; four jobs run by the clock or once. Outside the machine: a mail provider, an object store if not "
             f"Garage, and DNS.")
     marker = ('<marker id="{0}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
               'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{1}"/></marker>')
@@ -404,7 +404,7 @@ SAYS = {
     "web-shell": "Serves the web app, each page with its own title and picture, so that a shared link shows as itself.",
     "photos": "Photo posts, and the pictures in a reply.",
     "video": "Video, GIF and audio posts; video-worker makes each ready for every screen.",
-    "fediverse": "Makes the site a server of the fediverse, for the people who choose to be found there.",
+    "fediverse": "Joins the server to the fediverse, for the people who choose to be found there.",
     "atmosphere": "Bluesky and the rest of the Atmosphere: following profiles there, and posting there for whoever connects their own account.",
     "feeds": "A channel's website feed, connected in its settings; syndication-worker reads every feed and posts what is new on the channel.",
     "cards": "The card under a note that links to a page: its title and picture.",

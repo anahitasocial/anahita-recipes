@@ -1,10 +1,10 @@
 # Where to run a recipe
 
-A recipe runs on one server with k3s. Any provider that rents a virtual
+A recipe runs on one machine with k3s. Any provider that rents a virtual
 server will do; this page says which have been tried, which are next, and
 which should work but nobody has tried yet.
 
-## What the server needs
+## What the machine needs
 
 | | |
 | --- | --- |
@@ -13,7 +13,7 @@ which should work but nobody has tried yet.
 | Network | a public IPv4 address; ports 22, 80 and 443 open, and nothing else |
 | Access | SSH with a key; Kubernetes is reached through `make tunnel`, never opened to the internet |
 
-Files are kept in Garage on the same server, so no other account is needed.
+Files are kept in Garage on the same machine, so no other account is needed.
 A provider's S3-compatible store can take its place, Cloudflare's R2 among
 them; Cloudflare rents no servers to run a recipe on.
 

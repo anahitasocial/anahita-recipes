@@ -1,23 +1,23 @@
-# Making the server
+# Making the machine
 
-A recipe runs on one Ubuntu 24.04 server with 2 CPUs, 4 GB of memory and
+A recipe runs on one Ubuntu 24.04 machine with 2 CPUs, 4 GB of memory and
 40 GB of disk, open to the internet on ports 22, 80 and 443 alone. Make it
-at a provider, point the site's names at it, then go on with `make init`
+at a provider, point the server's names at it, then go on with `make init`
 and `make server`, which are the same everywhere.
 
 | Provider | How | State |
 | --- | --- | --- |
-| [AWS](#aws) | `aws/server.sh`, from a CloudFormation template | The way banu.io's server was made, with Ubuntu in place of Amazon Linux; this template not tried yet |
+| [AWS](#aws) | `aws/server.sh`, from a CloudFormation template | The way banu.io's machine was made, with Ubuntu in place of Amazon Linux; this template not tried yet |
 | [Hetzner](#hetzner) | `hetzner/server.sh`, with its `hcloud` CLI | Not tried yet |
 | [OVHcloud](ovhcloud/README.md) | In its control panel, step by step | Not tried yet |
 
 Other providers that should work are in
 [docs/providers.md](../../docs/providers.md). Any will do that gives you
-such a server, with your SSH key on it, and a firewall.
+such a machine, with your SSH key on it, and a firewall.
 
 ## The five names
 
-Each points to the server's address, with an A record at your domain's DNS
+Each points to the machine's address, with an A record at your domain's DNS
 provider:
 
 | Name | For |
@@ -29,7 +29,7 @@ provider:
 | `files.example.org` | Photos, videos and other files |
 
 Make them before `make apply`: the certificates are given only to names
-that already lead to the server.
+that already lead to the machine.
 
 ## AWS
 

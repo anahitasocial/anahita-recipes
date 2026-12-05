@@ -10,12 +10,12 @@ federation on ActivityPub and AT Protocol, so that one neighbourhood
 follows the next one's library or rink, and people on Mastodon, Pixelfed,
 Bluesky and the rest of the Atmosphere can follow and reply.
 
-**Tried on every change,** up to a running site: [smoke.sh](../smoke.sh)
+**Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub
-runner as its server, then checks that every service it runs is ready and
+runner as its machine, then checks that every service it runs is ready and
 that it offers what its `instance.json` says. Not tried there: a domain of
 its own, Let's Encrypt's certificates, mail, and `make web`. If you run it
-on a server of your own, tell us how it went in an
+on a machine of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
 **Still to come,** each a piece of work of its own, when a neighbourhood
@@ -28,7 +28,7 @@ channel's description and hashtags say what it is.
 1. [What it chooses](#what-it-chooses)
 2. [Three things to decide first](#three-things-to-decide-first)
 3. [What you need](#what-you-need)
-4. [From an empty server to the first person signed in](#from-an-empty-server-to-the-first-person-signed-in)
+4. [From an empty machine to the first person signed in](#from-an-empty-machine-to-the-first-person-signed-in)
 5. [Running it](#running-it)
 6. [Upgrading](#upgrading)
 7. [Backups](#backups)
@@ -37,27 +37,27 @@ channel's description and hashtags say what it is.
 ## What it chooses
 
 Every choice is in [k8s/config.env](k8s/config.env), with a line saying
-why, and what the site offers is in [k8s/instance.json](k8s/instance.json).
+why, and what the server offers is in [k8s/instance.json](k8s/instance.json).
 Once copied, they are yours to change; `make apply` puts a change in
 place.
 
 | Setting | quartier chooses | Why |
 | --- | --- | --- |
 | `instance.json` | People, channels and events; notes, photos and videos | Each place is a channel: its admins post as it and host its events, and it may read its website's feed, as the local paper's or the library's news. Groups, articles and topics are in no menu, composer or tab, and the services refuse them |
-| `REGISTRATION_MODE` | `approval` | Anybody may ask to join, and an administrator says yes, so that a new site is not filled by strangers before its rules are written |
+| `REGISTRATION_MODE` | `approval` | Anybody may ask to join, and an administrator says yes, so that a new server is not filled by strangers before its rules are written |
 | `SITE_READ_ACCESS` | `public` | What is public may be read by anybody, signed in or not |
 | `FEDERATION_PROTOCOLS` | `activitypub,atproto` | Both networks. Each profile still chooses whether it federates |
-| `CHANNELS_FROM`, `EVENTS_FROM` | `registered` | Anybody signed in makes a channel for their shop or clinic, and events. `administrators` keeps either to the site's administrators |
-| `VIDEO_UPLOADS` | `on` | Up to ten minutes and 500 MB, which one server of 4 GB manages |
+| `CHANNELS_FROM`, `EVENTS_FROM` | `registered` | Anybody signed in makes a channel for their shop or clinic, and events. `administrators` keeps either to the server's administrators |
+| `VIDEO_UPLOADS` | `on` | Up to ten minutes and 500 MB, which one machine of 4 GB manages |
 | `AUDIO_UPLOADS` | `off` | No sound alone, said here as well as in `instance.json` |
 | `FILE_SWEEP` | `on` | Stored files that nothing names any more are removed every night |
-| Files | Garage, on the server | No other account needed |
+| Files | Garage, on the machine | No other account needed |
 
 It runs everything Anahita has, with MySQL, Valkey, RabbitMQ and Garage on
-the same server, at the version named in
+the same machine, at the version named in
 [k8s/kustomization.yml](k8s/kustomization.yml).
 
-![One server running k3s. Traefik takes every request and hands it to the
+![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
 three shared over gRPC; eight others, dashed, run because a quartier
 offers what they bring. MySQL, Valkey, RabbitMQ and Garage keep the data,
@@ -87,7 +87,7 @@ and four jobs run by the clock or once.](images/what-runs.svg)
 | `mail-grpc-service` | Email, over SMTP. |
 | `photo-service` | Photo posts, and the pictures in a reply. |
 | `video-service`, `video-worker` | Video and GIF posts; video-worker makes each ready for every screen. |
-| `activitypub-service` | Makes the site a server of the fediverse, for the people who choose to be found there. |
+| `activitypub-service` | Joins the server to the fediverse, for the people who choose to be found there. |
 | `atproto-service` | Bluesky and the rest of the Atmosphere: following profiles there, and posting there for whoever connects their own account. |
 | `syndication-service`, `syndication-worker` | A channel's website feed, connected in its settings; syndication-worker reads every feed and posts what is new on the channel. |
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
@@ -102,7 +102,7 @@ Before the first person joins:
 
 - **Who may join.** `approval`, as chosen; `invite`, only those an
   administrator invites; `open`, anybody; `closed`, nobody.
-- **Who may read.** `public`, as chosen; `registered` for a site for its
+- **Who may read.** `public`, as chosen; `registered` for a server for its
   members only, as a school or a company may need.
 - **Your terms.** The web app comes with a Terms of Service and a Privacy
   Policy to begin from, which are not legal advice. Put your own in
@@ -114,30 +114,30 @@ Before the first person joins:
 1. **A domain,** and access to its DNS records.
 2. **A mail provider** that sends over SMTP: its server, port, user name
    and password. Without mail, nobody can be sent the code to sign in.
-3. **A server:** Ubuntu 24.04 with 2 CPUs, 4 GB of memory and 40 GB of
+3. **A machine:** Ubuntu 24.04 with 2 CPUs, 4 GB of memory and 40 GB of
    disk. [deploy/README.md](deploy/README.md) makes one at AWS, Hetzner or
    OVHcloud.
 4. **On your own computer:** `git`, `make`, `ssh` with a key, `kubectl`,
    `openssl` and `perl`; Node and `yarn` to build the web app; and the AWS
    CLI to upload it (it speaks to Garage too, and needs no AWS account).
 
-## From an empty server to the first person signed in
+## From an empty machine to the first person signed in
 
-Copy this folder, `quartier/`, somewhere of your own: it is the whole site.
+Copy this folder, `quartier/`, somewhere of your own: it is the whole server.
 Keep it in a private git repository if you like; `k8s/secrets.env` is never
 committed.
 
-1. **Make the server** ([deploy/README.md](deploy/README.md)), and note its
+1. **Make the machine** ([deploy/README.md](deploy/README.md)), and note its
    address and the user to sign in as.
 2. **Point the five names at it:** your domain, and its `www.`, `api.`,
    `auth.` and `files.` ([deploy/README.md](deploy/README.md#the-five-names)).
-3. **`make init`.** It asks for the domain, the site's name, your email,
-   the mail provider and the server, puts the domain in every file, and
+3. **`make init`.** It asks for the domain, the server's name, your email,
+   the mail provider and the machine, puts the domain in every file, and
    makes every password and key into `k8s/secrets.env`. **Keep a copy of
    that file somewhere safe:** without its `CRYPT_LOCAL_KEY` nobody can sign
    in.
 4. **`make server`.** Over SSH: a swap file, k3s, and cert-manager, which
-   gets the certificates. It brings the server's kubeconfig to
+   gets the certificates. It brings the machine's kubeconfig to
    `~/.kube/<domain>.yaml`.
 5. **`make tunnel`,** in a terminal of its own, left open. Kubernetes is
    reached through SSH, never over the internet.
@@ -146,8 +146,8 @@ committed.
    `migration-job` and `garage-init` `Completed`, but for `web-shell`,
    which waits, failing to start, until there is a web app to send: the
    next step.
-7. **`make web`.** Builds the web app with your site's name and puts it
-   live. Your site is now at `https://<domain>`.
+7. **`make web`.** Builds the web app with your server's name and puts it
+   live. Your server is now at `https://<domain>`.
 8. **Sign in.** The first super administrator, your email, is sent a link
    to set a password. If the mail has not arrived, the link is in
    auth-service's log: `make logs SERVICE=auth-service`.
@@ -160,7 +160,7 @@ committed.
 | --- | --- |
 | `make` | Lists every task |
 | `make tunnel` | Opens the way to the cluster; the tasks below need it |
-| `make status` | The pods, and how much of the server is in use |
+| `make status` | The pods, and how much of the machine is in use |
 | `make logs SERVICE=auth-service` | The last hour of a service's log |
 | `make restart SERVICE=web-shell` | Starts a service again |
 | `make apply` | Puts a change to `k8s/` in place |
@@ -188,21 +188,21 @@ until the copy is done. The database is upgraded as the new version starts.
 
 ## Backups
 
-1. **The database** is copied every night at 03:30 UTC into the site's
+1. **The database** is copied every night at 03:30 UTC into the server's
    files, under `backups/mysql/`; `make backup` does it at once.
    anahita-services' `docs/deploying.md`, under "Database, Valkey and
    RabbitMQ", says how to restore one.
-2. **The whole server:** AWS keeps a snapshot of the disk every day, for
+2. **The whole machine:** AWS keeps a snapshot of the disk every day, for
    seven days (`deploy/aws/`). At Hetzner and OVHcloud, turn on their
    backups; the database's copies are on the same disk as the database
    until you do.
-3. **`k8s/secrets.env`:** a copy somewhere other than the server and this
+3. **`k8s/secrets.env`:** a copy somewhere other than the machine and this
    computer.
 
 ## Files at a provider instead of Garage
 
 A provider's S3-compatible store (AWS S3, OVHcloud's, Cloudflare's R2) can
-keep the files in place of Garage, on a new site, before anybody posts:
+keep the files in place of Garage, on a new server, before anybody posts:
 
 1. In `k8s/kustomization.yml`, remove the `garage` component.
 2. In `k8s/ingress.yml`, remove the `garage` Ingress, and the `files.`

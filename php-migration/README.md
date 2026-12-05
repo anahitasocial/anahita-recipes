@@ -3,7 +3,7 @@
 Moving a site from Anahita PHP to today's Anahita, the way banu.io was
 moved in October 2026, then thinning what years have left in it.
 
-It holds the move alone. The new site is a [`classique`](../classique) site:
+It holds the move alone. The new server is a [`classique`](../classique) server:
 make it first, following its README as far as `make apply`, and this
 recipe moves the old site into it.
 
@@ -16,7 +16,7 @@ If anything goes wrong open an [issue](https://github.com/anahitasocial/anahita-
 1. [How it keeps you safe](#how-it-keeps-you-safe)
 2. [What you need](#what-you-need)
 3. [The move](#the-move)
-4. [Thinning the site](#thinning-the-site)
+4. [Thinning the server](#thinning-the-server)
 5. [Retiring the old site](#retiring-the-old-site)
 
 ## How it keeps you safe
@@ -30,23 +30,23 @@ If anything goes wrong open an [issue](https://github.com/anahitasocial/anahita-
 3. **What is removed is kept first,** in full, in `kept/`, readable by you
    alone. Look at the result before you delete those copies.
 4. **The move can be done again.** `make database-apply` replaces the
-   whole of the new site's database with the old one each time, so a move
+   whole of the new server's database with the old one each time, so a move
    that went wrong, or thinning you regret, is undone by doing it again
    from the dump.
 
 ## What you need
 
-1. **A `classique` site,** made as its README says, as far as `make apply`,
+1. **A `classique` server,** made as its README says, as far as `make apply`,
    with its tunnel open (`make tunnel`, in its folder).
 2. **The old site's database,** as a dump: `mysqldump --single-transaction
-   <database> | gzip > old-site.sql.gz` on the old server.
+   <database> | gzip > old-site.sql.gz` on the old machine.
 3. **The old site's files:** the folder that holds its `assets/`, copied
-   here, from the old server (`rsync`) or from its bucket (`aws s3 sync
+   here, from the old machine (`rsync`) or from its bucket (`aws s3 sync
    s3://<bucket>/assets ./old-files/assets`).
 4. **On your computer,** besides what `classique` needs: Python 3, and Go,
    which runs anahita-services' tool for the files.
 
-If the new site's folder is not `../classique`, name it on each task:
+If the new server's folder is not `../classique`, name it on each task:
 `SITE=<folder>`.
 
 ## The move
@@ -54,30 +54,30 @@ If the new site's folder is not `../classique`, name it on each task:
 1. **`make archive DUMP=old-site.sql.gz FILES=old-files`.** Describes the
    dump (its size and checksum) and the files (how many, how large), and
    proves the dump opens: it loads it into a database of its own on the new
-   site's MySQL, counts the people and the posts, and drops it. Keep the
+   server's MySQL, counts the people and the posts, and drops it. Keep the
    dump and the files where they cannot be changed.
 2. **`make database DUMP=old-site.sql.gz`,** then
-   **`make database-apply DUMP=old-site.sql.gz`.** Replaces the new site's
-   database with the old one, after you type the domain and the site's
+   **`make database-apply DUMP=old-site.sql.gz`.** Replaces the new server's
+   database with the old one, after you type the domain and the server's
    `make backup` has copied the database as it was, then runs the
    migration job, which finds the PHP tables and upgrades them, and starts
    every service again. The first super administrator `make init` made is
    replaced too: from here on, you sign in as the old site's administrators,
    with their passwords.
 3. **`make files FILES=old-files`,** then **`make files-apply
-   FILES=old-files`.** Uploads the old files to the new site's, then moves
+   FILES=old-files`.** Uploads the old files to the new server's, then moves
    them to where today's Anahita looks for them (anahita-services'
-   `scripts/s3-migration -from v0`, at the version the site runs).
+   `scripts/s3-migration -from v0`, at the version the server runs).
 4. **`make check`.** What there is, by kind, and whether it is whole: no
    post without its owner or its parent, no link without both ends, and as
-   many photo files stored as are named. Then look at the site.
-5. **`make files-tidy`,** then **`make files-tidy-apply`,** once the site
+   many photo files stored as are named. Then look at the server.
+5. **`make files-tidy`,** then **`make files-tidy-apply`,** once the server
    shows its pictures: the files in the old layout, each removed only when
    its copy is in place.
 
-## Thinning the site
+## Thinning the server
 
-A site that has run for years carries what nobody needs any more. These are
+A server that has run for years carries what nobody needs any more. These are
 the examples done for banu.io, made general; each counts first, keeps a copy
 of what it removes, and removes through the API, as the web app would, so
 that counts, hashtags and threads stay right. They sign in as an
@@ -95,16 +95,16 @@ administrator: the only super administrator, or the one named with
 
 Each with `-apply` does it: `make inactive-apply BEFORE=2020-01-01`.
 Stored files that nothing names any more are removed every night by the
-site itself (`FILE_SWEEP=on`).
+server itself (`FILE_SWEEP=on`).
 
 ## Retiring the old site
 
-Once the new site has been looked at, and people have been told:
+Once the new server has been looked at, and people have been told:
 
 1. Make the old site read-only, or take it down, and point its domain at
-   the new site, if they share one.
+   the new server, if they share one.
 2. Keep the dump and the files, somewhere they cannot be deleted by
    mistake, for as long as you may need to go back.
-3. Then remove the old server and its database, at its provider.
+3. Then remove the old machine and its database, at its provider.
 
 These are your provider's steps, not this recipe's.
