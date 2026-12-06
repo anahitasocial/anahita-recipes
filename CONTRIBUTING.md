@@ -10,5 +10,5 @@
 4. If you have launched an Anahita server, please
    [let us know](https://github.com/anahitasocial/anahita-recipes/issues).
 5. If you have suggestions, feedback or nice things to say, tell
-   [@rastin](https://banu.io/@rastin) on the fediverse or
+   [@rastin@banu.io](https://banu.io/@rastin) on the fediverse or
    [@rastinmehr.com](https://bsky.app/profile/rastinmehr.com) on Bluesky.
