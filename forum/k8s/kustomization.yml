@@ -38,6 +38,10 @@ patches:
   - path: ingress.yml
   - path: web-shell.yml
   - path: mysql.yml
+  - path: mysql-args.yml
+    target:
+      kind: StatefulSet
+      name: mysql
   - path: instance.yml
   - path: not-run.yml
 

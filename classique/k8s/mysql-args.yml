@@ -1,0 +1,13 @@
+# MySQL kept small for a server of 4 GB: a 256 MB buffer pool, plenty for a
+# new site's database, and no performance schema, which would take some
+# 200 MB to watch itself. Raise the pool as the database grows.
+#
+# Added after the component's own arguments, never in their place: those
+# carry its TLS (anahita-services v1.10 and later), and a list here would
+# replace them.
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --innodb_buffer_pool_size=256M
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --performance_schema=OFF

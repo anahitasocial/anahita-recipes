@@ -36,6 +36,10 @@ patches:
   - path: ingress.yml
   - path: web-shell.yml
   - path: mysql.yml
+  - path: mysql-args.yml
+    target:
+      kind: StatefulSet
+      name: mysql
   - path: video-worker.yml
 
 configMapGenerator:
