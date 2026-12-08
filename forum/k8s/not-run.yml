@@ -1,8 +1,8 @@
 # What a forum does not offer is not run: photo posts (photo-service),
-# videos and sound (video-service, video-worker) and channels' website feeds
-# (syndication-service, syndication-worker). At no replicas, their Services
-# stay, so the gateway, which names them, starts as ever. To put one back,
-# take it out of here.
+# videos and sound (video-service, video-worker), channels' website feeds
+# (syndication-service, syndication-worker) and collections
+# (curation-service). At no replicas, their Services stay, so the gateway,
+# which names them, starts as ever. To put one back, take it out of here.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -35,5 +35,12 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: photo-service
+spec:
+  replicas: 0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: curation-service
 spec:
   replicas: 0

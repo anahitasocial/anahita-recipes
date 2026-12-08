@@ -55,7 +55,7 @@ machine, at the version named in [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
-three shared over gRPC; six others, dashed, run because a galerie offers
+three shared over gRPC; seven others, dashed, run because a galerie offers
 what they bring. Video and channels' website feeds are not run. MySQL, Valkey,
 RabbitMQ and Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
 
@@ -94,6 +94,7 @@ to `instance.json`, and turn its setting on.
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
+| `curation-service` | Collections: posts gathered and put in order by the people who make them, drafts until they are published. |
 
 <!-- what-runs:end -->
 

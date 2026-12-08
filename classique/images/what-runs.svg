@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1130" width="960" height="1130" font-family="Inter, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1180" width="960" height="1180" font-family="Inter, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">What runs on a classique server</title>
-<desc id="desc">One machine running k3s. Traefik, with certificates from cert-manager, takes every request, from client-side apps and from other servers, and hands it to the gateway, or to web-shell for the web app. The gateway routes the API to 12 services that always run, each with what it gives: auth-service, sign-in, accounts; actor-service, every kind of profile; text-service, notes, articles, topics; feed-service, feeds, reposts; socialgraph-service, follows, blocks, mutes; like-service, likes; notification-service, notifications; search-service, search; hashtag-service, hashtags; location-service, locations, maps; identity-image-service, profile and cover photos; abuse-report-service, reports. Three are shared over gRPC: the graph, files and email. 8 others, drawn dashed, run because a classique offers what they bring: photo posts; videos, GIFs and sound; the fediverse; Bluesky and the Atmosphere; channels&#x27; website feeds; cards for links; who to follow; and downloads and imports. MySQL, Valkey, RabbitMQ and Garage keep the data; four jobs run by the clock or once. Outside the machine: a mail provider, an object store if not Garage, and DNS.</desc>
+<desc id="desc">One machine running k3s. Traefik, with certificates from cert-manager, takes every request, from client-side apps and from other servers, and hands it to the gateway, or to web-shell for the web app. The gateway routes the API to 12 services that always run, each with what it gives: auth-service, sign-in, accounts; actor-service, every kind of profile; text-service, notes, articles, topics; feed-service, feeds, reposts; socialgraph-service, follows, blocks, mutes; like-service, likes; notification-service, notifications; search-service, search; hashtag-service, hashtags; location-service, locations, maps; identity-image-service, profile and cover photos; abuse-report-service, reports. Three are shared over gRPC: the graph, files and email. 9 others, drawn dashed, run because a classique offers what they bring: photo posts; videos, GIFs and sound; the fediverse; Bluesky and the Atmosphere; channels&#x27; website feeds; cards for links; who to follow; downloads and imports; and collections. MySQL, Valkey, RabbitMQ and Garage keep the data; four jobs run by the clock or once. Outside the machine: a mail provider, an object store if not Garage, and DNS.</desc>
 <defs>
 <marker id="in" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
 <marker id="out" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
 </defs>
-<rect width="960" height="1130" rx="16" fill="#F8FAFC"/>
+<rect width="960" height="1180" rx="16" fill="#F8FAFC"/>
 <text x="32" y="50" font-size="22" fill="#0F172A" text-anchor="start" font-weight="700">What runs on a classique server</text>
-<text x="32" y="72" font-size="12" fill="#64748B" text-anchor="start">The classique recipe · Anahita v1.12.3 · each box a pod</text>
+<text x="32" y="72" font-size="12" fill="#64748B" text-anchor="start">The classique recipe · Anahita v1.13.0 · each box a pod</text>
 <rect x="560" y="20" width="376" height="72" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
 <rect x="572" y="32" width="3" height="10" rx="1.5" fill="#2563EB"/>
 <text x="594" y="41" font-size="11" fill="#0F172A" text-anchor="start">profiles and posts</text>
@@ -36,7 +36,7 @@
 <text x="638.0" y="182" font-size="11" fill="#64748B" text-anchor="middle">Fediverse</text>
 <path transform="translate(713 144) scale(0.75)" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026" fill="#0F172A"/>
 <text x="722.0" y="182" font-size="11" fill="#64748B" text-anchor="middle">Bluesky</text>
-<rect x="20" y="224" width="920" height="782" rx="12" fill="#EEF2F7" stroke="#E2E8F0"/>
+<rect x="20" y="224" width="920" height="832" rx="12" fill="#EEF2F7" stroke="#E2E8F0"/>
 <text x="36" y="246" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">ONE MACHINE, RUNNING K3S</text>
 <path d="M280 192 C280 228 392 228 392 264" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#in)"/>
 <path d="M680 192 C680 228 448 228 448 264" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#in)"/>
@@ -116,7 +116,7 @@
 <rect x="430" y="658" width="3" height="28" rx="1.5" fill="#CA8A04"/>
 <text x="521.5" y="669" font-size="11" fill="#0F172A" text-anchor="middle" font-weight="600">mail-grpc-service</text>
 <text x="521.5" y="684" font-size="10" fill="#64748B" text-anchor="middle">email</text>
-<rect x="644" y="376" width="280" height="446" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+<rect x="644" y="376" width="280" height="496" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
 <text x="660" y="400" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">ONLY IF THE SERVER OFFERS IT</text>
 <rect x="660" y="416" width="248" height="42" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
 <circle cx="674" cy="430.0" r="3.5" fill="#C026D3"/>
@@ -150,42 +150,46 @@
 <circle cx="674" cy="780.0" r="3.5" fill="#C026D3"/>
 <text x="684" y="784.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Downloads and imports</text>
 <text x="684" y="800.0" font-size="10.5" fill="#64748B" text-anchor="start">import-export-service, import-export-worker</text>
-<text x="52" y="854" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">KEPT</text>
-<rect x="52" y="866" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<circle cx="66" cy="881.0" r="3.5" fill="#00758F"/>
-<text x="76" y="885.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">MySQL</text>
-<text x="76" y="901.0" font-size="10.5" fill="#64748B" text-anchor="start">everything kept</text>
-<rect x="200" y="866" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<circle cx="214" cy="881.0" r="3.5" fill="#DC2626"/>
-<text x="224" y="885.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Valkey</text>
-<text x="224" y="901.0" font-size="10.5" fill="#64748B" text-anchor="start">sessions</text>
-<rect x="348" y="866" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<circle cx="362" cy="881.0" r="3.5" fill="#F97316"/>
-<text x="372" y="885.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">RabbitMQ</text>
-<text x="372" y="901.0" font-size="10.5" fill="#64748B" text-anchor="start">the services&#x27; events</text>
-<rect x="496" y="866" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<circle cx="510" cy="881.0" r="3.5" fill="#0D9488"/>
-<text x="520" y="885.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Garage</text>
-<text x="520" y="901.0" font-size="10.5" fill="#64748B" text-anchor="start">files, or a store outside</text>
-<text x="52" y="938" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">BY THE CLOCK, AND ONCE</text>
-<rect x="52" y="950" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<text x="158" y="972" font-size="11.5" fill="#0F172A" text-anchor="middle">migration-job: at each version</text>
-<rect x="272" y="950" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<text x="378" y="972" font-size="11.5" fill="#0F172A" text-anchor="middle">account-sweeper: every 10 min</text>
-<rect x="492" y="950" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<text x="598" y="972" font-size="11.5" fill="#0F172A" text-anchor="middle">file-sweeper: nightly</text>
-<rect x="712" y="950" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<text x="818" y="972" font-size="11.5" fill="#0F172A" text-anchor="middle">mysql-backup: nightly</text>
-<path d="M160 1006 L160 1042" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
-<path d="M480 1006 L480 1042" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
-<path d="M800 1006 L800 1042" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
-<rect x="60" y="1046" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<text x="160.0" y="1069.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">Mail provider</text>
-<text x="160.0" y="1085.0" font-size="10.5" fill="#64748B" text-anchor="middle">SMTP: sign-in codes, notices</text>
-<rect x="380" y="1046" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
-<text x="480.0" y="1069.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">Object store</text>
-<text x="480.0" y="1085.0" font-size="10.5" fill="#64748B" text-anchor="middle">S3: files, if not Garage</text>
-<rect x="700" y="1046" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-<text x="800.0" y="1069.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">DNS</text>
-<text x="800.0" y="1085.0" font-size="10.5" fill="#64748B" text-anchor="middle">the server&#x27;s names</text>
+<rect x="660" y="816" width="248" height="42" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<circle cx="674" cy="830.0" r="3.5" fill="#C026D3"/>
+<text x="684" y="834.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Collections</text>
+<text x="684" y="850.0" font-size="10.5" fill="#64748B" text-anchor="start">curation-service</text>
+<text x="52" y="904" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">KEPT</text>
+<rect x="52" y="916" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="66" cy="931.0" r="3.5" fill="#00758F"/>
+<text x="76" y="935.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">MySQL</text>
+<text x="76" y="951.0" font-size="10.5" fill="#64748B" text-anchor="start">everything kept</text>
+<rect x="200" y="916" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="214" cy="931.0" r="3.5" fill="#DC2626"/>
+<text x="224" y="935.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Valkey</text>
+<text x="224" y="951.0" font-size="10.5" fill="#64748B" text-anchor="start">sessions</text>
+<rect x="348" y="916" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<circle cx="362" cy="931.0" r="3.5" fill="#F97316"/>
+<text x="372" y="935.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">RabbitMQ</text>
+<text x="372" y="951.0" font-size="10.5" fill="#64748B" text-anchor="start">the services&#x27; events</text>
+<rect x="496" y="916" width="140" height="44" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<circle cx="510" cy="931.0" r="3.5" fill="#0D9488"/>
+<text x="520" y="935.0" font-size="12" fill="#0F172A" text-anchor="start" font-weight="600">Garage</text>
+<text x="520" y="951.0" font-size="10.5" fill="#64748B" text-anchor="start">files, or a store outside</text>
+<text x="52" y="988" font-size="9.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0.8">BY THE CLOCK, AND ONCE</text>
+<rect x="52" y="1000" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<text x="158" y="1022" font-size="11.5" fill="#0F172A" text-anchor="middle">migration-job: at each version</text>
+<rect x="272" y="1000" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<text x="378" y="1022" font-size="11.5" fill="#0F172A" text-anchor="middle">account-sweeper: every 10 min</text>
+<rect x="492" y="1000" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<text x="598" y="1022" font-size="11.5" fill="#0F172A" text-anchor="middle">file-sweeper: nightly</text>
+<rect x="712" y="1000" width="212" height="36" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<text x="818" y="1022" font-size="11.5" fill="#0F172A" text-anchor="middle">mysql-backup: nightly</text>
+<path d="M160 1056 L160 1092" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
+<path d="M480 1056 L480 1092" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
+<path d="M800 1056 L800 1092" stroke="#94A3B8" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#out)"/>
+<rect x="60" y="1096" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="160.0" y="1119.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">Mail provider</text>
+<text x="160.0" y="1135.0" font-size="10.5" fill="#64748B" text-anchor="middle">SMTP: sign-in codes, notices</text>
+<rect x="380" y="1096" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="4 3"/>
+<text x="480.0" y="1119.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">Object store</text>
+<text x="480.0" y="1135.0" font-size="10.5" fill="#64748B" text-anchor="middle">S3: files, if not Garage</text>
+<rect x="700" y="1096" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+<text x="800.0" y="1119.0" font-size="12" fill="#0F172A" text-anchor="middle" font-weight="600">DNS</text>
+<text x="800.0" y="1135.0" font-size="10.5" fill="#64748B" text-anchor="middle">the server&#x27;s names</text>
 </svg>

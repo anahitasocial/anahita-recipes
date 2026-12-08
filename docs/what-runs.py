@@ -45,16 +45,17 @@ OPTIONAL = {
     "cards": ("Cards for links", "link-preview-service"),
     "follow": ("Who to follow", "recommendation-service"),
     "data": ("Downloads and imports", "import-export-service, import-export-worker"),
+    "collections": ("Collections", "curation-service"),
 }
 EVERYTHING = list(OPTIONAL)
 SOCIAL = ["fediverse", "atmosphere", "cards", "follow", "data"]
 RECIPES = {
     "classique": EVERYTHING,
     "cafe": ["photos"] + SOCIAL,
-    "journal": ["photos"] + SOCIAL,
-    "galerie": ["photos"] + SOCIAL,
-    "videotheque": ["video"] + SOCIAL,
-    "rendez-vous": ["photos"] + SOCIAL,
+    "journal": ["photos"] + SOCIAL + ["collections"],
+    "galerie": ["photos"] + SOCIAL + ["collections"],
+    "videotheque": ["video"] + SOCIAL + ["collections"],
+    "rendez-vous": ["photos"] + SOCIAL + ["collections"],
     "forum": SOCIAL,
     "quartier": EVERYTHING,
 }
@@ -410,6 +411,7 @@ SAYS = {
     "cards": "The card under a note that links to a page: its title and picture.",
     "follow": "Recommendations of who to follow.",
     "data": "A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each.",
+    "collections": "Collections: posts gathered and put in order by the people who make them, drafts until they are published.",
 }
 START, END = "<!-- what-runs:start -->", "<!-- what-runs:end -->"
 
