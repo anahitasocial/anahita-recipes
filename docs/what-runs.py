@@ -411,7 +411,7 @@ SAYS = {
     "cards": "The card under a note that links to a page: its title and picture.",
     "follow": "Recommendations of who to follow.",
     "data": "A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each.",
-    "collections": "Collections: posts gathered and put in order by the people who make them, drafts until they are published.",
+    "collections": "Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published.",
 }
 START, END = "<!-- what-runs:start -->", "<!-- what-runs:end -->"
 

@@ -93,7 +93,7 @@ and four jobs run by the clock or once.](images/what-runs.svg)
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
-| `curation-service` | Collections: posts gathered and put in order by the people who make them, drafts until they are published. |
+| `curation-service` | Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published. |
 
 <!-- what-runs:end -->
 
