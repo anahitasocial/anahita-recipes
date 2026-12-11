@@ -1,13 +1,13 @@
 # galerie
 
 Photos, and the words that go with them: people and their photo posts, and
-the replies under them. No posts of words alone:
-no notes, articles or topics, no groups, events or channels, and no
-videos, GIFs or sound. For photographers, a camera club, an art school or
-a town that shows itself in pictures, with federation on ActivityPub and
-AT Protocol, so that people on Pixelfed, Mastodon, Bluesky and the rest of
-the Atmosphere can follow and reply. Each person shares their own, under
-their own name, and an old photo is found as easily as a new one.
+the replies under them. No posts of words alone: no notes, articles or
+topics, no groups, events or channels, and no videos, GIFs or sound. For
+photographers, a camera club, an art school or a town that shows itself in
+pictures, with federation on ActivityPub and AT Protocol, so that people
+on Pixelfed and the rest of the fediverse, on Bluesky and the rest of the
+Atmosphere can follow and reply. Each person shares their own, under their
+own name, and an old photo is found as easily as a new one.
 
 **Still to come,** each a piece of work of its own: a grid of photos as
 its home, where it is now the chronological feed (anahita-services'

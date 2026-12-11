@@ -1,10 +1,10 @@
 # classique
 
-Everything Anahita does, on one machine: notes, photos, video and articles;
-groups and their followers; events and their hosts; locations on posts;
-and federation with ActivityPub and AT Protocol, so that people on
-Mastodon, Pixelfed and Bluesky can follow and reply. The one to begin with
-if you are not sure which recipe you need.
+Everything Anahita does, on one machine: notes, photos, video and
+articles; groups and their followers; events and their hosts; locations on
+posts; and federation with ActivityPub and AT Protocol, so that people on
+the fediverse and Bluesky can follow and reply. The one to begin with if
+you are not sure which recipe you need.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub

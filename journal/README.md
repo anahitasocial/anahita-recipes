@@ -2,14 +2,14 @@
 
 Articles first, for writers: long writing with a title and a cover, notes
 beside it for what does not need an article, and photos. Each person
-writes under their own name, and is followed for it. Newsrooms
-and schools will have recipes of their own; until then, one that
-publishes together, in groups, can begin with [`classique`](../classique).
-No groups, topics, events or channels, and no videos, GIFs or sound. With
-federation on ActivityPub and AT Protocol, so that people on Mastodon,
-Pixelfed, Bluesky and the rest of the Atmosphere can follow and reply. A
-journal is written over time and kept, and old and useful articles are
-found as easily as new ones.
+writes under their own name, and is followed for it. Newsrooms and schools
+will have recipes of their own; until then, one that publishes together,
+in groups, can begin with [`classique`](../classique). No groups, topics,
+events or channels, and no videos, GIFs or sound. With federation on
+ActivityPub and AT Protocol, so that people on the fediverse, on Bluesky
+and the rest of the Atmosphere can follow and reply. A journal is written
+over time and kept, and old and useful articles are found as easily as new
+ones.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub

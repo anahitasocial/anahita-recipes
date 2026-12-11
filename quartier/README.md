@@ -3,12 +3,12 @@
 A neighbourhood of its own, a *quartier* in French: its people, and a
 channel for each of its local shops, businesses and facilities, the
 grocer, the boutique and the café, the clinic, the library, the school and
-the community centre, each posting its news, photos and videos and
-hosting its events. Neighbours follow the places they use and find what
-is on near them. No groups, articles or topics, and no sound alone. With
-federation on ActivityPub and AT Protocol, so that one neighbourhood
-follows the next one's library or rink, and people on Mastodon, Pixelfed,
-Bluesky and the rest of the Atmosphere can follow and reply.
+the community centre, each posting its news, photos and videos and hosting
+its events. Neighbours follow the places they use and find what is on near
+them. No groups, articles or topics, and no sound alone. With federation
+on ActivityPub and AT Protocol, so that one neighbourhood follows the next
+one's library or rink, and people on the fediverse, on Bluesky and the
+rest of the Atmosphere can follow and reply.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub

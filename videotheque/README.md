@@ -1,12 +1,11 @@
 # vidéothèque
 
-Video sharing, each person's own: arts, music, news and lectures.
-Videos of up to an hour, sound for music and talks, and the replies under
-them. Each person's profile is where their videos are. No posts of words
-alone (notes, articles or topics), no photo posts, and no groups, events
-or channels.
-With federation on ActivityPub and AT Protocol, so that people on
-Mastodon, Pixelfed, Bluesky and the rest of the Atmosphere can follow,
+Video sharing, each person's own: arts, music, news and lectures. Videos
+of up to an hour, sound for music and talks, and the replies under them.
+Each person's profile is where their videos are. No posts of words alone
+(notes, articles or topics), no photo posts, and no groups, events or
+channels. With federation on ActivityPub and AT Protocol, so that people
+on the fediverse, on Bluesky and the rest of the Atmosphere can follow,
 watch and reply.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)

@@ -2,14 +2,13 @@
 
 Discussions that last: people, the groups that hold them, and topics with
 the replies under them. A group is a board, which anybody signed in may
-make; anybody who follows one starts topics in it, and anybody may
-reply. No notes, articles or photo posts, no events or channels, and
-no videos, GIFs or sound. With federation on ActivityPub and AT Protocol,
-so that people on Mastodon, Bluesky and the rest of the Atmosphere can
-follow and reply. Named after the forum of a Roman town, its square,
-where people met to talk things over in the open. A topic stays where it
-is, and an old one that answers a question is found as easily as a new
-one.
+make; anybody who follows one starts topics in it, and anybody may reply.
+No notes, articles or photo posts, no events or channels, and no videos,
+GIFs or sound. With federation on ActivityPub and AT Protocol, so that
+people on the fediverse, on Bluesky and the rest of the Atmosphere can
+follow and reply. Named after the forum of a Roman town, its square, where
+people met to talk things over in the open. A topic stays where it is, and
+an old one that answers a question is found as easily as a new one.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub

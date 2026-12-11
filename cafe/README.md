@@ -1,13 +1,14 @@
 # café
 
 Short posts and the conversation around them: people, their notes and
-their photos, shared with those who follow them. No groups, events or channels, no
-articles or topics, and no videos, GIFs or sound. For a town, a club or a
-field that wants to talk, not publish, with federation on ActivityPub and
-AT Protocol, so that people on Mastodon, Pixelfed, Bluesky and the rest of
-the Atmosphere can follow and reply. Named after the café, and the coffeehouses of the
-seventeenth and eighteenth centuries, called penny universities: for the
-price of a coffee, anybody could sit down and argue about the news.
+their photos, shared with those who follow them. No groups, events or
+channels, no articles or topics, and no videos, GIFs or sound. For a town,
+a club or a field that wants to talk, not publish, with federation on
+ActivityPub and AT Protocol, so that people on the fediverse, on Bluesky
+and the rest of the Atmosphere can follow and reply. Named after the café,
+and the coffeehouses of the seventeenth and eighteenth centuries, called
+penny universities: for the price of a coffee, anybody could sit down and
+argue about the news.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub
