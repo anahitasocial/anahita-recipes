@@ -4,8 +4,9 @@ Organising meetups and events: groups as the organisers, the events they
 host and who is going, notes and photos around them, and topics for a
 group's own discussions. No articles or channels, and no videos, GIFs or
 sound. With federation on ActivityPub and AT Protocol, so that people on
-the fediverse, on Bluesky and the rest of the Atmosphere can follow and
-reply. Nothing is sold: there are no tickets.
+the fediverse, on Bluesky and the rest of the Atmosphere can follow,
+reply and say whether they are going. Nothing is sold: there are no
+tickets.
 
 **Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
 runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub
