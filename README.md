@@ -5,9 +5,15 @@
 
 A server ready to run, for each purpose.
 
-[Anahita](https://www.anahita.io) is open-source social software for
-communities that want a place of their own, on the fediverse and the
-Atmosphere. A recipe is a folder you copy: the choices made and explained,
+[Anahita](https://www.anahita.io) is a federated social networking platform
+& framework that connects to the fediverse and Bluesky. It is bilingual,
+fluent in both ActivityPub and the AT Protocol, and delivers a seamless social
+networking experience across both networks, with consent built in: each
+person chooses whether their profile federates. Its architecture is a graph of
+nodes and edges, implemented as Go microservices for building social networks
+of every kind, with recipes to get you started.
+
+A recipe is a folder you copy: the choices made and explained,
 and the steps from an empty machine to the first person signed in. You need
 no knowledge of Kubernetes to follow one.
 
