@@ -1,24 +1,22 @@
 # galerie
 
-Photos, and the words that go with them: people and their photo posts, and
-the replies under them. No posts of words alone: no notes, articles or
-topics, no groups, events or channels, and no videos, GIFs or sound. For
-photographers, a camera club, an art school or a town that shows itself in
-pictures, with federation on ActivityPub and AT Protocol, so that people
-on Pixelfed and the rest of the fediverse, on Bluesky and the rest of the
-Atmosphere can follow and reply. Each person shares their own, under their
-own name, and an old photo is found as easily as a new one.
+Photos, and the words that go with them: people, their photo posts, and the
+replies under them. There are no posts of words alone: no notes, articles
+or topics. There are no groups, events or channels, and no videos, GIFs or
+sound. It suits photographers, a camera club, an art school, or a town that
+shows itself in pictures.
 
-**Still to come,** each a piece of work of its own: a grid of photos as
-its home, where it is now the chronological feed (anahita-services'
-roadmap row 139).
+It federates over ActivityPub and AT Protocol. People on Pixelfed and the
+rest of the fediverse, and on Bluesky and the rest of the Atmosphere, can
+follow and reply. Each person shares their own photos, under their own
+name. People find an old photo as easily as a new one.
 
-**Tried on every change,** up to a running server: [smoke.sh](../smoke.sh)
-runs `make init`, `make server`, `make tunnel` and `make apply` on a GitHub
-runner as its machine, then checks that every service it runs is ready and
-that it offers what its `instance.json` says. Not tried there: a domain of
-its own, Let's Encrypt's certificates, mail, and `make web`. If you run it
-on a machine of your own, tell us how it went in an
+**Tried on every change.** On a GitHub runner, [smoke.sh](../smoke.sh) runs
+`make init`, `make server`, `make tunnel` and `make apply`. It then checks
+that every service is ready, and that the server offers what its
+`instance.json` says. The test does not try a domain of its own, Let's
+Encrypt's certificates, mail or `make web`. If you run the recipe on a
+machine of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
 ## Contents
@@ -34,20 +32,20 @@ on a machine of your own, tell us how it went in an
 
 ## What it chooses
 
-Every choice is in [k8s/config.env](k8s/config.env), with a line saying
-why, and what the server offers is in [k8s/instance.json](k8s/instance.json).
-Once copied, they are yours to change; `make apply` puts a change in
-place.
+Every choice is in [k8s/config.env](k8s/config.env), with a comment that
+says why. What the server offers is in [k8s/instance.json](k8s/instance.json).
+After you copy the recipe, the choices are yours to change. Run
+`make apply` to apply a change.
 
 | Setting | galerie chooses | Why |
 | --- | --- | --- |
-| `instance.json` | People; photos, and replies | What a galerie is for: each person's own photos, and the conversation under them. Notes, articles, topics, groups, events and channels are in no menu, composer or tab, and the services refuse them |
-| `REGISTRATION_MODE` | `invite` | Only those an administrator invites, so that a new server is not filled by strangers, or by scripts, before its rules are written; `approval` when you are ready for anybody to ask |
-| `SITE_READ_ACCESS` | `public` | What is public may be read by anybody, signed in or not |
+| `instance.json` | People; photos, and replies | What a galerie is for: each person's own photos, and the conversation under them. No menu, composer or tab offers notes, articles, topics, groups, events or channels, and the services refuse them |
+| `REGISTRATION_MODE` | `invite` | Only people an administrator invites. Strangers and scripts cannot fill a new server before you write its rules. Choose `approval` when anybody may ask |
+| `SITE_READ_ACCESS` | `public` | Anybody may read what is public, signed in or not |
 | `FEDERATION_PROTOCOLS` | `activitypub,atproto` | Both networks. Each profile still chooses whether it federates |
-| `VIDEO_UPLOADS`, `AUDIO_UPLOADS` | `off` | No videos, GIFs or sound, said here as well as in `instance.json` |
-| `PHOTO_MAX_FILES` | `20` | A series in one post, swiped through: the most there may be, said here so that it is easy to find and change |
-| `FILE_SWEEP` | `on` | Stored files that nothing names any more are removed every night |
+| `VIDEO_UPLOADS`, `AUDIO_UPLOADS` | `off` | No videos, GIFs or sound. `instance.json` says the same |
+| `PHOTO_MAX_FILES` | `20` | The most photos in one post, a series to swipe through. It is set here so that it is easy to find and change |
+| `FILE_SWEEP` | `on` | Every night, it removes stored files that nothing names any more |
 | Files | Garage, on the machine | No other account needed |
 
 It runs what it offers, with MySQL, Valkey, RabbitMQ and Garage on the same
@@ -59,12 +57,13 @@ three shared over gRPC; seven others, dashed, run because a galerie offers
 what they bring. Video and channels' website feeds are not run. MySQL, Valkey,
 RabbitMQ and Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
 
-Anahita is small services, each doing one thing, so a server runs only what
-it offers. A galerie does not run video-service, video-worker,
-syndication-service or syndication-worker: [k8s/not-run.yml](k8s/not-run.yml)
-gives them no replicas, so they use no memory, and their addresses stay
-for the gateway. To offer one again, take it out of that file, add its kinds
-to `instance.json`, and turn its setting on.
+Anahita is many small services, and each does one thing. A server runs only
+the services for what it offers. A galerie does not run video-service,
+video-worker, syndication-service or syndication-worker.
+[k8s/not-run.yml](k8s/not-run.yml) gives them no replicas, so they use no
+memory. Their addresses stay, for the gateway. To offer one again, remove
+it from that file, add its kinds to `instance.json`, and set its setting to
+`on`.
 
 <!-- what-runs:start -->
 
@@ -100,124 +99,131 @@ to `instance.json`, and turn its setting on.
 
 ## Three things to decide first
 
-Before the first person joins:
+Decide these before the first person joins:
 
-- **Who may join.** `invite`, as chosen, only those an administrator
-  invites; `approval`, anybody may ask and an administrator says yes;
-  `open`, anybody; `closed`, nobody. Before `open`, read Anahita Services'
+- **Who may join.** galerie chooses `invite`: only people an
+  administrator invites. With `approval`, anybody may ask, and an
+  administrator says yes. With `open`, anybody may join; with `closed`,
+  nobody may. Before you choose `open`, read Anahita Services'
   [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
-- **Who may read.** `public`, as chosen; `registered` for a server for its
-  members only, as a school or a company may need.
-- **Your terms.** The web app comes with a Terms of Service and a Privacy
-  Policy to begin from, which are not legal advice. Put your own in
-  `web/legal/` (`tos.md`, `privacy.md`, and anahita-web's
-  `src/statics/legal/index.js` with their versions) and `make web`.
+- **Who may read.** galerie chooses `public`. Choose `registered` for a
+  server that only its members can read, as a school or a company may need.
+- **Your terms.** The web app includes a Terms of Service and a Privacy
+  Policy for you to adapt. They are not legal advice. Make a folder,
+  `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy
+  of anahita-web's `src/statics/legal/index.js` there, with their versions.
+  Then run `make web`.
 
 ## What you need
 
 1. **A domain,** and access to its DNS records.
 2. **A mail provider** that sends over SMTP: its server, port, user name
-   and password. Without mail, nobody can be sent the code to sign in.
+   and password. Without mail, Anahita cannot send anybody the code to sign
+   in.
 3. **A machine:** Ubuntu 24.04 with 2 CPUs, 4 GB of memory and 40 GB of
    disk. [deploy/README.md](deploy/README.md) makes one at AWS, Hetzner or
    OVHcloud.
 4. **On your own computer:** `git`, `make`, `ssh` with a key, `kubectl`,
-   `openssl` and `perl`; Node and `yarn` to build the web app; and the AWS
-   CLI to upload it (it speaks to Garage too, and needs no AWS account).
+   `openssl` and `perl`. Node and `yarn` build the web app. The AWS CLI
+   uploads it: it speaks to Garage too, and needs no AWS account.
 
 ## From an empty machine to the first person signed in
 
-Copy this folder, `galerie/`, somewhere of your own: it is the whole server.
-Keep it in a private git repository if you like; `k8s/secrets.env` is never
-committed.
+Copy this folder, `galerie/`, to a place of your own. The folder is the
+whole server. You can keep it in a private git repository: the
+`.gitignore` keeps `k8s/secrets.env` out of it.
 
-1. **Make the machine** ([deploy/README.md](deploy/README.md)), and note its
-   address and the user to sign in as.
-2. **Point the five names at it:** your domain, and its `www.`, `api.`,
-   `auth.` and `files.` ([deploy/README.md](deploy/README.md#the-five-names)).
-3. **`make init`.** It asks for the domain, the server's name, your email,
-   the mail provider and the machine, puts the domain in every file, and
-   makes every password and key into `k8s/secrets.env`. **Keep a copy of
-   that file somewhere safe:** without its `CRYPT_LOCAL_KEY` nobody can sign
-   in.
-4. **`make server`.** Over SSH: a swap file, k3s, and cert-manager, which
-   gets the certificates. It brings the machine's kubeconfig to
-   `~/.kube/<domain>.yaml`.
-5. **`make tunnel`,** in a terminal of its own, left open. Kubernetes is
-   reached through SSH, never over the internet.
-6. **`make apply`.** The first time takes some minutes, while the images
-   are fetched. `make status` shows the pods: every one `Running`, and
-   `migration-job` and `garage-init` `Completed`, but for `web-shell`,
-   which waits, failing to start, until there is a web app to send: the
-   next step.
-7. **`make web`.** Builds the web app with your server's name and puts it
-   live. Your server is now at `https://<domain>`.
-8. **Sign in.** The first super administrator, your email, is sent a link
-   to set a password. If the mail has not arrived, the link is in
-   auth-service's log: `make logs SERVICE=auth-service`.
-9. **Try it:** post a photo, and invite somebody: Invites, in the menu,
-   sends them a link to join.
+1. **Make the machine,** as [deploy/README.md](deploy/README.md) says. Note
+   its address and the user that SSH signs in as.
+2. **Add five DNS records** that point to the machine: your domain, and its
+   `www.`, `api.`, `auth.` and `files.` names
+   ([deploy/README.md](deploy/README.md#the-five-names)).
+3. **Run `make init`.** It asks for the domain, the server's name, your
+   email, the mail provider and the machine. It puts the domain in every
+   file, and makes every password and key in `k8s/secrets.env`.
+4. **Keep a copy of `k8s/secrets.env`** away from the machine and this
+   computer. Without its `CRYPT_LOCAL_KEY`, nobody can sign in.
+5. **Run `make server`.** Over SSH, it installs a swap file, k3s and
+   cert-manager, which gets the certificates. It copies the machine's
+   kubeconfig to `~/.kube/<domain>.yaml`.
+6. **Run `make tunnel` in a terminal of its own.** Leave that terminal
+   open. Your computer reaches Kubernetes through SSH, never over the
+   internet.
+7. **Run `make apply`.** The first time takes some minutes, while the
+   machine fetches the images. Run `make status` to see the pods. Expect
+   `web-shell` to fail until the next step gives it a web app. Every other
+   pod shows `Running`, and `migration-job` and `garage-init` show
+   `Completed`.
+8. **Run `make web`.** It builds the web app with your server's name and
+   publishes it. Your server is now at `https://<domain>`.
+9. **Sign in.** You are the first super administrator, at your email.
+   Anahita sends you a link to set a password. If the mail does not arrive,
+   find the link in auth-service's log: `make logs SERVICE=auth-service`.
+10. **Try it.** Post a photo. Then invite somebody from Invites, in the
+    menu. They get a link to join.
 
 ## Running it
 
 | Task | What it does |
 | --- | --- |
 | `make` | Lists every task |
-| `make tunnel` | Opens the way to the cluster; the tasks below need it |
-| `make status` | The pods, and how much of the machine is in use |
-| `make logs SERVICE=auth-service` | The last hour of a service's log |
-| `make restart SERVICE=web-shell` | Starts a service again |
-| `make apply` | Puts a change to `k8s/` in place |
-| `make web` | Builds the web app again and puts it live; `REF=` for another version of anahita-web |
-| `make backup` | Copies the database into the files now |
-| `make mail-off` | Stops every email at once; `make mail-on` sends again |
+| `make tunnel` | Opens an SSH tunnel to the cluster. The tasks below need it |
+| `make status` | Shows the pods, and how much of the machine is in use |
+| `make logs SERVICE=auth-service` | Shows the last hour of a service's log |
+| `make restart SERVICE=web-shell` | Restarts a service |
+| `make apply` | Applies a change to `k8s/` |
+| `make web` | Builds the web app again and publishes it. `REF=` names another version of anahita-web |
+| `make backup` | Copies the database to the server's files now |
+| `make mail-off` | Stops all email at once. `make mail-on` starts it again |
 
-A logo of your own goes in `web/brand/` (`logo-512.png`, and the others
-`web/build.sh` names), a theme in `web/theme/`
-([Your own theme, step by step](https://github.com/anahitasocial/anahita-web/blob/main/docs/customising.md#your-own-theme-step-by-step), in anahita-web's docs); then
-`make web`.
+Put your own logo in `web/brand/`: `logo-512.png`, and the other files that
+`web/build.sh` names. Put a theme in `web/theme/`, as anahita-web's [Your
+own theme, step by
+step](https://github.com/anahitasocial/anahita-web/blob/main/docs/customising.md#your-own-theme-step-by-step)
+describes. Then run `make web`.
 
 ## Upgrading
 
-```sh
-make upgrade v1.2.4
-make backup
-make apply
-```
-
-`make upgrade` changes the version on every line of
-`k8s/kustomization.yml`, and names the release's notes: read what it needs
-before `make apply`. `make backup` copies the database first, and waits
-until the copy is done. The database is upgraded as the new version starts.
+1. **Run `make upgrade v1.2.4`.** It changes the version on every line of
+   `k8s/kustomization.yml`, and names the release's notes.
+2. **Read the release's notes.** If they list steps to do by hand, do them
+   before the next step.
+3. **Run `make backup`.** It copies the database, and waits until the copy
+   is done.
+4. **Run `make apply`.** The new version upgrades the database when it
+   starts.
 
 ## Backups
 
-1. **The database** is copied every night at 03:30 UTC into the server's
-   files, under `backups/mysql/`; `make backup` does it at once.
-   anahita-services' `docs/deploying.md`, under "Database, Valkey and
-   RabbitMQ", says how to restore one.
-2. **The whole machine:** AWS keeps a snapshot of the disk every day, for
-   seven days (`deploy/aws/`). At Hetzner and OVHcloud, turn on their
-   backups; the database's copies are on the same disk as the database
-   until you do.
-3. **`k8s/secrets.env`:** a copy somewhere other than the machine and this
+1. **The database:** a job copies it every night at 03:30 UTC to the
+   server's files, under `backups/mysql/`. Run `make backup` to copy it
+   now. anahita-services' `docs/deploying.md` says how to restore a copy,
+   under "Database, Valkey and RabbitMQ".
+2. **The whole machine:** AWS takes a snapshot of the disk every day, and
+   keeps each one for seven days (`deploy/aws/`). At Hetzner and OVHcloud,
+   the database's copies stay on the same disk as the database until you
+   enable their backups. Enable them.
+3. **`k8s/secrets.env`:** keep a copy away from the machine and this
    computer.
 
 ## Files at a provider instead of Garage
 
-A provider's S3-compatible store (AWS S3, OVHcloud's, Cloudflare's R2) can
-keep the files in place of Garage, on a new server, before anybody posts:
+An S3-compatible store at a provider can keep the files in place of Garage:
+AWS S3, OVHcloud's or Cloudflare's R2. Make this change on a new server,
+before anybody posts.
 
 1. In `k8s/kustomization.yml`, remove the `garage` component.
-2. In `k8s/ingress.yml`, remove the `garage` Ingress, and the `files.`
-   name from your DNS.
-3. In `k8s/config.env`, give the store's `STORAGE_ENDPOINT` (empty for AWS
-   S3), `STORAGE_REGION` and `STORAGE_BUCKET`, and remove
-   `STORAGE_PUBLIC_ENDPOINT` and `STORAGE_PATH_STYLE` unless the store asks
-   for them; in `k8s/secrets.env`, its key in `STORAGE_ACCESS_KEY` and
+2. In `k8s/ingress.yml`, remove the `garage` Ingress.
+3. Remove the `files.` name from your DNS.
+4. In `k8s/config.env`, set the store's `STORAGE_ENDPOINT`,
+   `STORAGE_REGION` and `STORAGE_BUCKET`. For AWS S3, leave
+   `STORAGE_ENDPOINT` empty.
+5. In `k8s/config.env`, remove `STORAGE_PUBLIC_ENDPOINT` and
+   `STORAGE_PATH_STYLE`, unless the store needs them.
+6. In `k8s/secrets.env`, put the store's key in `STORAGE_ACCESS_KEY` and
    `STORAGE_SECRET_KEY`.
-4. In `k8s/web-shell.yml` and `web/publish.sh`, the store's address in place
-   of Garage's.
+7. In `k8s/web-shell.yml` and `web/publish.sh`, replace Garage's address
+   with the store's.
 
-anahita-services' `docs/configuration.md`, under "Storage", describes each
-setting.
+anahita-services' `docs/configuration.md` describes each setting, under
+"Storage".
