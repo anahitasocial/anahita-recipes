@@ -77,4 +77,6 @@ run one, tell us how it went in an
 
 Anahita was founded by Rastin Mehr, and is maintained and developed by
 [rmd Studio](https://www.rmdstudio.com). The recipes are under the MIT
-licence ([LICENSE](LICENSE)).
+licence ([LICENSE](LICENSE)); their documentation, these READMEs and `docs/`,
+under CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)), with the commands and
+settings in it under MIT too.
