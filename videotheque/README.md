@@ -18,7 +18,7 @@ machine of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
 **Still to come:** a grid of thumbnails as its home page, adaptive
-streaming (HLS), captions, and playlists. With HLS, a long video starts at
+streaming (HLS), and playlists. With HLS, a long video starts at
 once on a slow connection. For now, the home page is the chronological feed
 (anahita-services' roadmap row 139).
 
