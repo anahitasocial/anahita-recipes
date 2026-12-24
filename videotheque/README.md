@@ -17,8 +17,8 @@ Encrypt's certificates, mail or `make web`. If you run the recipe on a
 machine of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
-**Still to come:** a grid of thumbnails as its home page, adaptive
-streaming (HLS), and playlists. With HLS, a long video starts at
+**Still to come:** a grid of thumbnails as its home page, and adaptive
+streaming (HLS). With HLS, a long video starts at
 once on a slow connection. For now, the home page is the chronological feed
 (anahita-services' roadmap row 139).
 
