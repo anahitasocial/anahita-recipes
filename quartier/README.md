@@ -111,7 +111,8 @@ Decide these before the first person joins:
   server that only its members can read, as a university department or a
   company may need.
 - **Your terms.** The web app includes a Terms of Service and a Privacy
-  Policy for you to adapt. They are not legal advice. Make a folder,
+  Policy for you to adapt. They are not legal advice. Fill in the minimum
+  age with 16, or older where your law asks for more. Make a folder,
   `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy
   of anahita-web's `src/statics/legal/index.js` there, with their versions.
   Then run `make web`.
