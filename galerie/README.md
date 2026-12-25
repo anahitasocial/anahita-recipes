@@ -3,7 +3,7 @@
 Photos, and the words that go with them: people, their photo posts, and the
 replies under them. There are no posts of words alone: no notes, articles
 or topics. There are no groups, events or channels, and no videos, GIFs or
-sound. It suits photographers, a camera club, an art school, or a town that
+sound. It suits photographers, a camera club, an art college, or a town that
 shows itself in pictures.
 
 It federates over ActivityPub and AT Protocol. People on Pixelfed and the
@@ -107,7 +107,8 @@ Decide these before the first person joins:
   nobody may. Before you choose `open`, read Anahita Services'
   [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
 - **Who may read.** galerie chooses `public`. Choose `registered` for a
-  server that only its members can read, as a school or a company may need.
+  server that only its members can read, as a university department or a
+  company may need.
 - **Your terms.** The web app includes a Terms of Service and a Privacy
   Policy for you to adapt. They are not legal advice. Make a folder,
   `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy

@@ -27,15 +27,15 @@ Anahita is made, speaks it beside English.
 | [**classique**](classique) | A social network with everything Anahita does: notes, photos, videos and articles; groups, events and channels. The one to begin with when you are not sure |
 | [**café**](cafe) | Short posts and the conversation around them: people sharing notes and photos with those who follow them, for a town, a club or a field that wants to talk, not publish |
 | [**journal**](journal) | Long writing under each writer's own name: articles with their covers, and notes and photos beside them, for writers and the people who follow them |
-| [**galerie**](galerie) | Photos first: each person's own, one or a series in each post, and the conversation under them, for photographers, a camera club or an art school |
+| [**galerie**](galerie) | Photos first: each person's own, one or a series in each post, and the conversation under them, for photographers, a camera club or an art college |
 | [**vidéothèque**](videotheque) | Video and sound, each person's own: lectures, concerts, music and talks of up to an hour, and the replies under them |
 | [**rendez-vous**](rendez-vous) | Meetups and events: groups that organise them, who is going, and notes, photos and topics around them. Nothing is sold: there are no tickets |
 | [**forum**](forum) | Discussions that last: groups as boards, topics in them and the replies under them, where an old answer is found as easily as a new one |
 | [**quartier**](quartier) | A neighbourhood online, run by its own people: each local shop, business and facility has a channel for its news, photos, videos and events, and one neighbourhood's server follows the next |
 | [**php-migration**](php-migration) | Moving an Anahita PHP site into a new classique server |
 
-Whether a server is open to anybody or for its members only, as a school or
-a company may need, is a choice inside any recipe.
+Whether a server is open to anybody or for its members only, as a university
+department or a company may need, is a choice inside any recipe.
 
 ## How it goes
 

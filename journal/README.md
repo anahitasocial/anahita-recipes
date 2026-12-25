@@ -3,7 +3,7 @@
 Articles first, for writers. An article is long writing with a title and a
 cover. There are notes too, for what does not need an article, and photos.
 Each person writes under their own name, and people follow them for it.
-Newsrooms and schools will have recipes of their own. Until then, one that
+Newsrooms and universities will have recipes of their own. Until then, one that
 publishes together, in groups, can begin with [`classique`](../classique).
 
 There are no groups, topics, events or channels, and no videos, GIFs or
@@ -116,7 +116,8 @@ Decide these before the first person joins:
   nobody may. Before you choose `open`, read Anahita Services'
   [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
 - **Who may read.** journal chooses `public`. Choose `registered` for a
-  server that only its members can read, as a school or a company may need.
+  server that only its members can read, as a university department or a
+  company may need.
 - **Your terms.** The web app includes a Terms of Service and a Privacy
   Policy for you to adapt. They are not legal advice. Make a folder,
   `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy

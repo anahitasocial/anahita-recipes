@@ -110,7 +110,8 @@ Decide these before the first person joins:
   nobody may. Before you choose `open`, read Anahita Services'
   [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
 - **Who may read.** vidéothèque chooses `public`. Choose `registered` for a
-  server that only its members can read, as a school or a company may need.
+  server that only its members can read, as a university department or a
+  company may need.
 - **Your terms.** The web app includes a Terms of Service and a Privacy
   Policy for you to adapt. They are not legal advice. Make a folder,
   `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy

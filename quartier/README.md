@@ -2,8 +2,8 @@
 
 A neighbourhood of its own, a *quartier* in French. It has its people, and a
 channel for each local shop, business and facility. These are the grocer,
-the boutique and the café, the clinic, the library, the school and the
-community centre. Each channel posts its news, photos and videos, and hosts
+the boutique and the café, the clinic, the library and the community
+centre. Each channel posts its news, photos and videos, and hosts
 its events. Neighbours follow the places they use, and find what is on near
 them. There are no groups, articles or topics, and no sound alone.
 
@@ -20,7 +20,7 @@ machine of your own, tell us how it went in an
 [issue](https://github.com/anahitasocial/anahita-recipes/issues).
 
 **Still to come,** when a neighbourhood asks for it: a directory of
-channels by kind, as health, food, shops, schools and parks. Opening hours
+channels by kind, as health, food, shops and parks. Opening hours
 in a channel's About card are to come too. Until then, a channel's
 description and hashtags say what it is.
 
@@ -108,7 +108,8 @@ Decide these before the first person joins:
   nobody may. Before you choose `open`, read Anahita Services'
   [Registration](https://github.com/anahitasocial/anahita-services/blob/main/docs/registration.md#when-many-come-at-once).
 - **Who may read.** quartier chooses `public`. Choose `registered` for a
-  server that only its members can read, as a school or a company may need.
+  server that only its members can read, as a university department or a
+  company may need.
 - **Your terms.** The web app includes a Terms of Service and a Privacy
   Policy for you to adapt. They are not legal advice. Make a folder,
   `web/legal/`, and put your own `tos.md` and `privacy.md` in it. Add a copy
