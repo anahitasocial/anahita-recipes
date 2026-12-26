@@ -1,0 +1,9 @@
+# What a quartier does not offer is not run: messages (message-service). At
+# no replicas, its Service stays, so the gateway, which names it, starts as
+# ever. To put it back, take it out of here.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: message-service
+spec:
+  replicas: 0

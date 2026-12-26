@@ -47,7 +47,7 @@ on the same machine, at the version named in
 
 ![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
-three shared over gRPC; nine others, dashed, run only if the server offers
+three shared over gRPC; ten others, dashed, run only if the server offers
 what they bring. MySQL, Valkey, RabbitMQ and Garage keep the data, and four
 jobs run by the clock or once. Outside: a mail provider, an object store
 if not Garage, and DNS.](images/what-runs.svg)
@@ -55,8 +55,8 @@ if not Garage, and DNS.](images/what-runs.svg)
 Anahita is many small services, and each does one thing. A server runs only
 the services for what it offers. In the diagram, the solid services are the
 server itself. Each dashed service brings one feature that a server does
-not need: photo posts, videos, Bluesky, channels' website feeds, or
-collections and timelines. A recipe that does not offer the feature leaves
+not need: photo posts, videos, Bluesky, channels' website feeds,
+collections and timelines, or messages. A recipe that does not offer the feature leaves
 its service out. `classique` offers everything, so it runs them all.
 
 One file, `instance.json`, says what a server offers, and the web app and
@@ -94,6 +94,7 @@ the services follow it. See `cafe`, and anahita-services'
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
 | `curation-service` | Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published. |
+| `message-service` | Direct messages and chats of up to ten, between people on the server, each message kept encrypted. |
 
 <!-- what-runs:end -->
 

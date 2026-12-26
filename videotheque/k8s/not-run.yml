@@ -1,7 +1,8 @@
-# What a vidéothèque does not offer is not run: photo posts (photo-service) and
-# channels' website feeds (syndication-service, syndication-worker). At no replicas,
-# their Services stay, so the gateway, which names them, starts as ever. To
-# put one back, take it out of here.
+# What a vidéothèque does not offer is not run: photo posts (photo-service),
+# channels' website feeds (syndication-service, syndication-worker) and
+# messages (message-service). At no replicas, their Services stay, so the
+# gateway, which names them, starts as ever. To put one back, take it out
+# of here.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -20,5 +21,12 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: photo-service
+spec:
+  replicas: 0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: message-service
 spec:
   replicas: 0

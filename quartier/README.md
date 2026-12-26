@@ -54,15 +54,21 @@ After you copy the recipe, the choices are yours to change. Run
 | `FILE_SWEEP` | `on` | Every night, it removes stored files that nothing names any more |
 | Files | Garage, on the machine | No other account needed |
 
-It runs everything Anahita has, with MySQL, Valkey, RabbitMQ and Garage on
-the same machine, at the version named in
+It runs everything Anahita has but messages, with MySQL, Valkey, RabbitMQ
+and Garage on the same machine, at the version named in
 [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
 three shared over gRPC; nine others, dashed, run because a quartier
-offers what they bring. MySQL, Valkey, RabbitMQ and Garage keep the data,
-and four jobs run by the clock or once.](images/what-runs.svg)
+offers what they bring. Messages are not run. MySQL, Valkey, RabbitMQ and
+Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
+
+Anahita is many small services, and each does one thing. A server runs only
+the services for what it offers. A quartier does not run message-service.
+[k8s/not-run.yml](k8s/not-run.yml) gives it no replicas, so it uses no
+memory. Its address stays, for the gateway. To offer messages, remove it
+from that file and from `instance.json`.
 
 <!-- what-runs:start -->
 

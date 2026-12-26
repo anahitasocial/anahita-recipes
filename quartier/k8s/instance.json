@@ -2,5 +2,6 @@
   {"service": "actor-service", "node_types": ["person", "event", "channel"]},
   {"service": "text-service", "node_types": ["note"]},
   {"service": "photo-service", "node_types": ["photo"]},
-  {"service": "video-service", "node_types": ["video"]}
+  {"service": "video-service", "node_types": ["video"]},
+  {"service": "message-service", "enabled": false}
 ]

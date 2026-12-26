@@ -46,18 +46,19 @@ OPTIONAL = {
     "follow": ("Who to follow", "recommendation-service"),
     "data": ("Downloads and imports", "import-export-service, import-export-worker"),
     "collections": ("Collections", "curation-service"),
+    "messages": ("Messages", "message-service"),
 }
 EVERYTHING = list(OPTIONAL)
 SOCIAL = ["fediverse", "atmosphere", "cards", "follow", "data"]
 RECIPES = {
     "classique": EVERYTHING,
-    "cafe": ["photos"] + SOCIAL,
+    "cafe": ["photos"] + SOCIAL + ["messages"],
     "journal": ["photos"] + SOCIAL + ["collections"],
     "galerie": ["photos"] + SOCIAL + ["collections"],
     "videotheque": ["video"] + SOCIAL + ["collections"],
-    "rendez-vous": ["photos"] + SOCIAL + ["collections"],
-    "forum": SOCIAL,
-    "quartier": EVERYTHING,
+    "rendez-vous": ["photos"] + SOCIAL + ["collections", "messages"],
+    "forum": SOCIAL + ["messages"],
+    "quartier": [kind for kind in EVERYTHING if kind != "messages"],
 }
 # A recipe's name as it is written, where its folder drops the accents.
 NAMES = {"cafe": "café", "videotheque": "vidéothèque"}
@@ -412,6 +413,7 @@ SAYS = {
     "follow": "Recommendations of who to follow.",
     "data": "A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each.",
     "collections": "Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published.",
+    "messages": "Direct messages and chats of up to ten, between people on the server, each message kept encrypted.",
 }
 START, END = "<!-- what-runs:start -->", "<!-- what-runs:end -->"
 

@@ -54,12 +54,12 @@ machine, at the version named in [k8s/kustomization.yml](k8s/kustomization.yml).
 ![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
 three shared over gRPC; seven others, dashed, run because a galerie offers
-what they bring. Video and channels' website feeds are not run. MySQL, Valkey,
-RabbitMQ and Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
+what they bring. Video, channels' website feeds and messages are not run.
+MySQL, Valkey, RabbitMQ and Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
 
 Anahita is many small services, and each does one thing. A server runs only
 the services for what it offers. A galerie does not run video-service,
-video-worker, syndication-service or syndication-worker.
+video-worker, syndication-service, syndication-worker or message-service.
 [k8s/not-run.yml](k8s/not-run.yml) gives them no replicas, so they use no
 memory. Their addresses stay, for the gateway. To offer one again, remove
 it from that file, add its kinds to `instance.json`, and set its setting to

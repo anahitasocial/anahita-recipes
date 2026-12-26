@@ -52,7 +52,7 @@ machine, at the version named in [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
 gateway, or to web-shell for the web app. Twelve services always run, with
-three shared over gRPC; six others, dashed, run because a café
+three shared over gRPC; seven others, dashed, run because a café
 offers what they bring. Video, channels' website feeds and collections are
 not run. MySQL, Valkey, RabbitMQ and Garage keep the data, and four jobs run
 by the clock or once.](images/what-runs.svg)
@@ -93,6 +93,7 @@ it from that file, add its kinds to `instance.json`, and set its setting to
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
+| `message-service` | Direct messages and chats of up to ten, between people on the server, each message kept encrypted. |
 
 <!-- what-runs:end -->
 
