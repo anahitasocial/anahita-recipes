@@ -94,11 +94,11 @@ offer one again, remove it from that file, add its kinds to
 | `file-grpc-service` | Files, in Garage or any S3-compatible store. |
 | `mail-grpc-service` | Email, over SMTP. |
 | `activitypub-service` | Joins the server to the fediverse, for the people who choose to be found there. |
-| `atproto-service` | Bluesky and the rest of the Atmosphere: following profiles there, and posting there for whoever connects their own account. |
+| `atproto-service` | Bluesky and the rest of the Atmosphere: following profiles there, and posting and messaging there for whoever connects their own account. |
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
-| `message-service` | Direct messages and chats of up to ten, with people on the server and on the fediverse, each message kept encrypted. |
+| `message-service` | Direct messages and chats of up to ten, with people on the server, on the fediverse and on Bluesky, each message kept encrypted. |
 
 <!-- what-runs:end -->
 
