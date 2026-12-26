@@ -94,7 +94,7 @@ the services follow it. See `cafe`, and anahita-services'
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
 | `curation-service` | Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published. |
-| `message-service` | Direct messages and chats of up to ten, between people on the server, each message kept encrypted. |
+| `message-service` | Direct messages and chats of up to ten, with people on the server and on the fediverse, each message kept encrypted. |
 
 <!-- what-runs:end -->
 

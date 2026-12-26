@@ -98,7 +98,7 @@ offer one again, remove it from that file, add its kinds to
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
-| `message-service` | Direct messages and chats of up to ten, between people on the server, each message kept encrypted. |
+| `message-service` | Direct messages and chats of up to ten, with people on the server and on the fediverse, each message kept encrypted. |
 
 <!-- what-runs:end -->
 
