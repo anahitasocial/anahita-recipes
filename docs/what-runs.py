@@ -28,7 +28,7 @@ ALWAYS = [
     ("hashtag-service", "hashtags"),
     ("location-service", "locations, maps"),
     ("identity-image-service", "profile and cover photos"),
-    ("abuse-report-service", "reports"),
+    ("moderation-service", "reports, appeals"),
 ]
 SHARED = [
     ("graph-grpc-service", "the graph"),
@@ -87,7 +87,7 @@ KIND = {
     "feed-service": "people", "socialgraph-service": "people", "like-service": "people",
     "notification-service": "people",
     "search-service": "finding", "hashtag-service": "finding", "location-service": "finding",
-    "auth-service": "safety", "abuse-report-service": "safety",
+    "auth-service": "safety", "moderation-service": "safety",
 }
 STORES = [("MySQL", "everything kept", "#00758F", False), ("Valkey", "sessions", "#DC2626", False),
           ("RabbitMQ", "the services' events", "#F97316", False),
@@ -399,7 +399,7 @@ SAYS = {
     "hashtag-service": "Hashtags.",
     "location-service": "The locations posts are tagged with, and finding them on a map.",
     "identity-image-service": "Profile and cover photos, made afresh at each size.",
-    "abuse-report-service": "Reports of people and posts, and the cases administrators decide.",
+    "moderation-service": "Reports of people and posts, the cases administrators decide, appeals, and the moderation log.",
     "graph-grpc-service": "The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges.",
     "file-grpc-service": "Files, in Garage or any S3-compatible store.",
     "mail-grpc-service": "Email, over SMTP.",

@@ -85,18 +85,18 @@ it from that file, add its kinds to `instance.json`, and set its setting to
 | `hashtag-service` | Hashtags. |
 | `location-service` | The locations posts are tagged with, and finding them on a map. |
 | `identity-image-service` | Profile and cover photos, made afresh at each size. |
-| `abuse-report-service` | Reports of people and posts, and the cases administrators decide. |
+| `moderation-service` | Reports of people and posts, the cases administrators decide, appeals, and the moderation log. |
 | `graph-grpc-service` | The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges. |
 | `file-grpc-service` | Files, in Garage or any S3-compatible store. |
 | `mail-grpc-service` | Email, over SMTP. |
 | `photo-service` | Photo posts, and the pictures in a reply. |
 | `activitypub-service` | Joins the server to the fediverse, for the people who choose to be found there. |
-| `atproto-service` | Bluesky and the rest of the Atmosphere: following profiles there, and posting and messaging there for whoever connects their own account. |
+| `atproto-service` | Bluesky and the rest of the Atmosphere: following profiles there, and posting there for whoever connects their own account. |
 | `link-preview-service` | The card under a note that links to a page: its title and picture. |
 | `recommendation-service` | Recommendations of who to follow. |
 | `import-export-service`, `import-export-worker` | A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each. |
 | `curation-service` | Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published. |
-| `message-service` | Direct messages and chats of up to ten, with people on the server, on the fediverse and on Bluesky, each message kept encrypted. |
+| `message-service` | Direct messages and chats of up to ten, between people on the server, each message kept encrypted. |
 
 <!-- what-runs:end -->
 

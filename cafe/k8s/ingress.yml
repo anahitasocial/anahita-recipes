@@ -39,7 +39,7 @@ spec:
               service:
                 name: gateway
                 port:
-                  name: http
+                  name: https
     - host: auth.example.org
       http:
         paths:
@@ -49,7 +49,7 @@ spec:
               service:
                 name: gateway
                 port:
-                  name: http
+                  name: https
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
