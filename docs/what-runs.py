@@ -407,13 +407,13 @@ SAYS = {
     "photos": "Photo posts, and the pictures in a reply.",
     "video": "Video, GIF and audio posts; video-worker makes each ready for every screen.",
     "fediverse": "Joins the server to the fediverse, for the people who choose to be found there.",
-    "atmosphere": "Bluesky and the rest of the Atmosphere: following profiles there, and posting there for whoever connects their own account.",
+    "atmosphere": "Bluesky and the rest of the Atmosphere: following profiles there, and posting and messaging there for whoever connects their own account.",
     "feeds": "A channel's website feed, connected in its settings; syndication-worker reads every feed and posts what is new on the channel.",
     "cards": "The card under a note that links to a page: its title and picture.",
     "follow": "Recommendations of who to follow.",
     "data": "A copy of one's own data to download, and a social graph brought in from elsewhere; import-export-worker does each.",
     "collections": "Collections and timelines: posts gathered and put in order by the people who make them, drafts until they are published.",
-    "messages": "Direct messages and chats of up to ten, between people on the server, each message kept encrypted.",
+    "messages": "Direct messages and chats of up to ten, with people on the server, on the fediverse and on Bluesky, each message kept encrypted.",
 }
 START, END = "<!-- what-runs:start -->", "<!-- what-runs:end -->"
 
@@ -427,11 +427,20 @@ def video_says(recipe):
     return SAYS["video"]
 
 
+def says_for(recipe, key, offered):
+    """What an optional service does, in a recipe that offers what is given."""
+    if key == "video":
+        return video_says(recipe)
+    if key == "atmosphere" and "messages" not in offered:
+        return SAYS[key].replace("posting and messaging there", "posting there")
+    return SAYS[key]
+
+
 def table(recipe, offered):
     rows = [("web-shell", SAYS["web-shell"])]
     _, own = always_for(recipe)
     rows += [(name, own.get(name, SAYS[name])) for name, _ in ALWAYS + SHARED]
-    rows += [(OPTIONAL[key][1], video_says(recipe) if key == "video" else SAYS[key]) for key in offered]
+    rows += [(OPTIONAL[key][1], says_for(recipe, key, offered)) for key in offered]
     lines = ["| Service | What it does |", "| --- | --- |"]
     lines += [f"| {', '.join(f'`{n.strip()}`' for n in names.split(','))} | {says} |" for names, says in rows]
     return (START + "\n\n**What each service does,** of those it runs:\n\n" + "\n".join(lines) + "\n\n" + END)
