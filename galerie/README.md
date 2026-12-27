@@ -6,9 +6,9 @@ or topics. There are no groups, events or channels, and no videos, GIFs or
 sound. It suits photographers, a camera club, an art college, or a town that
 shows itself in pictures.
 
-It federates over ActivityPub and AT Protocol. People on photo-sharing
-servers and the rest of the fediverse, and on Bluesky and the rest of the
-Atmosphere, can follow and reply. Each person shares their own photos, under their own
+It federates over ActivityPub and AT Protocol. People on Pixelfed and the
+rest of the fediverse, and on Bluesky and the rest of the Atmosphere, can
+follow and reply. Each person shares their own photos, under their own
 name. People find an old photo as easily as a new one.
 
 **Tried on every change.** On a GitHub runner, [smoke.sh](../smoke.sh) runs
