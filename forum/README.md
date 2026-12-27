@@ -50,6 +50,7 @@ After you copy the recipe, the choices are yours to change. Run
 | `SITE_READ_ACCESS` | `public` | Anybody may read what is public, signed in or not |
 | `FEDERATION_PROTOCOLS` | `activitypub,atproto` | Both networks. Each profile still chooses whether it federates |
 | `VIDEO_UPLOADS`, `AUDIO_UPLOADS` | `off` | No videos, GIFs or sound. `instance.json` says the same |
+| `TRANSLATION_PROVIDERS` | `bergamot` | Translate under a post in another language, by Mozilla's engine on this machine, with no key and nothing sent elsewhere. About 700 MB while in use. Add `deepl` with a key for DeepL too |
 | `FILE_SWEEP` | `on` | Every night, it removes stored files that nothing names any more |
 | Files | Garage, on the machine | No other account needed |
 
@@ -57,7 +58,7 @@ It runs what it offers, with MySQL, Valkey, RabbitMQ and Garage on the same
 machine, at the version named in [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
-gateway, or to web-shell for the web app. Twelve services always run, with
+gateway, or to web-shell for the web app. Thirteen services always run, with
 three shared over gRPC; six others, dashed, run because a forum offers
 what they bring. Photo posts, video, channels' website feeds and collections
 are not run. MySQL, Valkey, RabbitMQ and Garage keep the data, and four jobs
@@ -89,6 +90,7 @@ offer one again, remove it from that file, add its kinds to
 | `hashtag-service` | Hashtags. |
 | `location-service` | The locations posts are tagged with, and finding them on a map. |
 | `identity-image-service` | Profile and cover photos, made afresh at each size. |
+| `translation-service` | Posts translated into the reader's language by Bergamot, run on this machine; its engine and models come from Mozilla the first time. |
 | `moderation-service` | Reports of people and posts, the cases administrators decide, appeals, and the moderation log. |
 | `graph-grpc-service` | The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges. |
 | `file-grpc-service` | Files, in Garage or any S3-compatible store. |

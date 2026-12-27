@@ -47,6 +47,7 @@ After you copy the recipe, the choices are yours to change. Run
 | `SITE_READ_ACCESS` | `public` | Anybody may read what is public, signed in or not |
 | `FEDERATION_PROTOCOLS` | `activitypub,atproto` | Both networks. Each profile still chooses whether it federates |
 | `VIDEO_UPLOADS`, `AUDIO_UPLOADS` | `on`; videos up to an hour and 4 GB | Long enough for a lecture or a concert, on the larger machine below |
+| `TRANSLATION_PROVIDERS` | `bergamot` | Translate under a post in another language, by Mozilla's engine on this machine, with no key and nothing sent elsewhere. About 700 MB while in use. Add `deepl` with a key for DeepL too |
 | `FILE_SWEEP` | `on` | Every night, it removes stored files that nothing names any more |
 | Files | A provider's S3 store, or Garage to begin | Videos fill a disk: see [Files at a provider](#files-at-a-provider-instead-of-garage) |
 
@@ -54,7 +55,7 @@ It runs what it offers, with MySQL, Valkey, RabbitMQ and Garage on the same
 machine, at the version named in [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
-gateway, or to web-shell for the web app. Twelve services always run, with
+gateway, or to web-shell for the web app. Thirteen services always run, with
 three shared over gRPC; seven others, dashed, run because a vidéothèque offers
 what they bring. Photo posts, channels' website feeds and messages are not
 run. MySQL, Valkey, RabbitMQ and Garage keep the data, and four jobs run by the clock
@@ -86,6 +87,7 @@ it from that file, add its kinds to `instance.json`, and set its setting to
 | `hashtag-service` | Hashtags. |
 | `location-service` | The locations posts are tagged with, and finding them on a map. |
 | `identity-image-service` | Profile and cover photos, made afresh at each size. |
+| `translation-service` | Posts translated into the reader's language by Bergamot, run on this machine; its engine and models come from Mozilla the first time. |
 | `moderation-service` | Reports of people and posts, the cases administrators decide, appeals, and the moderation log. |
 | `graph-grpc-service` | The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges. |
 | `file-grpc-service` | Files, in Garage or any S3-compatible store. |

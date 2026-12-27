@@ -28,6 +28,7 @@ ALWAYS = [
     ("hashtag-service", "hashtags"),
     ("location-service", "locations, maps"),
     ("identity-image-service", "profile and cover photos"),
+    ("translation-service", "translating posts"),
     ("moderation-service", "reports, appeals"),
 ]
 SHARED = [
@@ -83,7 +84,7 @@ LEGEND = [
 # Each always-run service's kind, which is its row in the diagram.
 KIND = {
     "actor-service": "posts", "text-service": "posts",
-    "identity-image-service": "posts",
+    "identity-image-service": "posts", "translation-service": "posts",
     "feed-service": "people", "socialgraph-service": "people", "like-service": "people",
     "notification-service": "people",
     "search-service": "finding", "hashtag-service": "finding", "location-service": "finding",
@@ -373,7 +374,7 @@ def draw(recipe, offered):
             + f". Three are shared over gRPC: the graph, files and email. {len(picks)} others, drawn dashed, run "
             f"because {article(recipe)} offers what they bring: {brings}.{gone} MySQL, Valkey, RabbitMQ and Garage keep the "
             f"data; four jobs run by the clock or once. Outside the machine: a mail provider, an object store if not "
-            f"Garage, and DNS.")
+            f"Garage, DNS, and Mozilla for the translation engine's files.")
     marker = ('<marker id="{0}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
               'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{1}"/></marker>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {height}" width="960" height="{height}" '
@@ -399,6 +400,7 @@ SAYS = {
     "hashtag-service": "Hashtags.",
     "location-service": "The locations posts are tagged with, and finding them on a map.",
     "identity-image-service": "Profile and cover photos, made afresh at each size.",
+    "translation-service": "Posts translated into the reader's language by Bergamot, run on this machine; its engine and models come from Mozilla the first time.",
     "moderation-service": "Reports of people and posts, the cases administrators decide, appeals, and the moderation log.",
     "graph-grpc-service": "The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges.",
     "file-grpc-service": "Files, in Garage or any S3-compatible store.",

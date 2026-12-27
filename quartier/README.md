@@ -51,6 +51,7 @@ After you copy the recipe, the choices are yours to change. Run
 | `CHANNELS_FROM`, `EVENTS_FROM` | `registered` | Anybody signed in makes a channel for their shop or clinic, and events. `administrators` keeps either to the server's administrators |
 | `VIDEO_UPLOADS` | `on` | Up to ten minutes and 500 MB, which one machine of 4 GB manages |
 | `AUDIO_UPLOADS` | `off` | No sound alone. `instance.json` says the same |
+| `TRANSLATION_PROVIDERS` | `bergamot` | Translate under a post in another language, by Mozilla's engine on this machine, with no key and nothing sent elsewhere. About 700 MB while in use. Add `deepl` with a key for DeepL too |
 | `FILE_SWEEP` | `on` | Every night, it removes stored files that nothing names any more |
 | Files | Garage, on the machine | No other account needed |
 
@@ -59,7 +60,7 @@ and Garage on the same machine, at the version named in
 [k8s/kustomization.yml](k8s/kustomization.yml).
 
 ![One machine running k3s. Traefik takes every request and hands it to the
-gateway, or to web-shell for the web app. Twelve services always run, with
+gateway, or to web-shell for the web app. Thirteen services always run, with
 three shared over gRPC; nine others, dashed, run because a quartier
 offers what they bring. Messages are not run. MySQL, Valkey, RabbitMQ and
 Garage keep the data, and four jobs run by the clock or once.](images/what-runs.svg)
@@ -88,6 +89,7 @@ from that file and from `instance.json`.
 | `hashtag-service` | Hashtags. |
 | `location-service` | The locations posts are tagged with, and finding them on a map. |
 | `identity-image-service` | Profile and cover photos, made afresh at each size. |
+| `translation-service` | Posts translated into the reader's language by Bergamot, run on this machine; its engine and models come from Mozilla the first time. |
 | `moderation-service` | Reports of people and posts, the cases administrators decide, appeals, and the moderation log. |
 | `graph-grpc-service` | The graph every other service reads: profiles and posts are its nodes, and the ties between them its edges. |
 | `file-grpc-service` | Files, in Garage or any S3-compatible store. |
